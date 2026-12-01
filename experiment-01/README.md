@@ -26,7 +26,7 @@ git checkout main
 git merge --no-ff feature/experiment-01 -m "merge: integrate feature/experiment-01 into main"
 
 # 4. Push to GitHub
-git remote add origin https://github.com/shritigupta007-alt/web-dev-experiments.git
+git remote add origin https://github.com/shritigupta007-alt/college.git
 git push -u origin main
 ```
 
