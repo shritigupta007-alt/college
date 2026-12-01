@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 9 — JWT Authentication</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2.5rem 1rem;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    h1 { margin-bottom: 0.4rem; }
+    .subtitle { color: #475569; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+    form { display: flex; flex-direction: column; gap: 0.6rem; }
+    input {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.4rem;
+      font: inherit;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1rem;
+      border-radius: 0.4rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary { background: #475569; }
+    button.danger { background: #dc2626; }
+    .panel { margin-top: 1rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    pre {
+      margin-top: 1rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 0.6rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>JWT User Authentication</h1>
+    <p class="subtitle">Express.js + MongoDB (Mongoose) + bcryptjs + JWT httpOnly Cookies</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Register</h2>
+        <form id="register-form">
+          <input name="name" type="text" placeholder="Full name" required />
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="password" type="password" placeholder="Password (min 6 chars)" minlength="6" required />
+          <button type="submit">Create Account</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Login</h2>
+        <form id="login-form">
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="password" type="password" placeholder="Password" required />
+          <button type="submit">Login</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="panel">
+      <button id="profile-btn" type="button" class="secondary">Fetch Protected Profile (/me)</button>
+      <button id="logout-btn" type="button" class="danger">Logout</button>
+    </div>
+
+    <pre id="output">Response output will appear here...</pre>
+  </main>
+
+  <script>
+    const output = document.getElementById("output");
+    let bearerToken = null;
+
+    async function callApi(url, options = {}) {
+      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      if (bearerToken) headers.Authorization = `Bearer ${bearerToken}`;
+      const res = await fetch(url, { ...options, headers, credentials: "include" });
+      const data = await res.json();
+      output.textContent = JSON.stringify({ status: res.status, ...data }, null, 2);
+      if (data.token) bearerToken = data.token;
+      return { res, data };
+    }
+
+    document.getElementById("register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target).entries());
+      await callApi("/api/auth/register", { method: "POST", body: JSON.stringify(body) });
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target).entries());
+      await callApi("/api/auth/login", { method: "POST", body: JSON.stringify(body) });
+    });
+
+    document.getElementById("profile-btn").addEventListener("click", async () => {
+      await callApi("/api/auth/me");
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await callApi("/api/auth/logout", { method: "POST" });
+      bearerToken = null;
+    });
+  </script>
+</body>
+</html>

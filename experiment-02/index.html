@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shriti Gupta — Personal Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a class="brand" href="#top">Shriti Gupta</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <p class="eyebrow">Full-Stack Web Developer</p>
+      <h1>Designing clean, accessible, and fast web experiences.</h1>
+      <p class="lead">
+        Computer Science student building modern interfaces, RESTful backends, and cloud-ready web apps.
+      </p>
+      <a class="btn-primary" href="#projects">View Projects</a>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <p>
+          I enjoy turning ideas into practical software with semantic HTML, modern CSS, JavaScript, React, and Node.js.
+          My focus is writing maintainable code with strong usability and performance.
+        </p>
+        <ul class="skills-list">
+          <li>HTML5 &amp; CSS3</li>
+          <li>JavaScript (ES6+)</li>
+          <li>React.js &amp; Bootstrap</li>
+          <li>Node.js &amp; Express</li>
+          <li>MongoDB &amp; Git</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <h3>TaskFlow To-Do App</h3>
+          <p>Interactive task tracker built with pure JavaScript DOM manipulation and persistent browser storage.</p>
+          <span class="tag">JavaScript • DOM</span>
+        </article>
+        <article class="project-card">
+          <h3>SkyCast Weather</h3>
+          <p>Real-time city weather dashboard powered by the Fetch API and Open-Meteo forecasts.</p>
+          <span class="tag">Fetch API • CSS Grid</span>
+        </article>
+        <article class="project-card">
+          <h3>BookVault REST API</h3>
+          <p>Express.js CRUD service for cataloging books with schema validation and RESTful status codes.</p>
+          <span class="tag">Node.js • Express</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>Contact Me</h2>
+      <form class="contact-form" action="#" method="post">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+        </div>
+        <button class="btn-primary" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Shriti Gupta. Built with HTML &amp; CSS.</p>
+    </div>
+  </footer>
+</body>
+</html>

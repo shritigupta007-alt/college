@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 11 — Optimized Website</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Web Performance Optimization</h1>
+      <p>Demonstrating HTTP caching, CSS/JS minification, gzip compression, and lazy-loaded images.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Above-the-Fold Summary</h2>
+      <p id="perf-metrics">Loading optimization metrics...</p>
+    </section>
+
+    <section class="gallery" aria-label="Lazy-loaded image gallery">
+      <h2>Image Gallery (Lazy Loaded)</h2>
+      <p class="hint">Images below use <code>loading="lazy"</code> and <code>decoding="async"</code> so off-screen assets load only as you scroll.</p>
+      <div class="spacer">Scroll down to trigger deferred image loading ↓</div>
+
+      <figure class="photo-card">
+        <img src="images/card-1.svg" alt="Mountain sunrise vector illustration" width="800" height="420" loading="lazy" decoding="async" />
+        <figcaption>Lazy-loaded Asset #1 — Caching &amp; Compression</figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <img src="images/card-2.svg" alt="Ocean horizon vector illustration" width="800" height="420" loading="lazy" decoding="async" />
+        <figcaption>Lazy-loaded Asset #2 — Minified CSS &amp; JS</figcaption>
+      </figure>
+
+      <figure class="photo-card">
+        <img src="images/card-3.svg" alt="Forest twilight vector illustration" width="800" height="420" loading="lazy" decoding="async" />
+        <figcaption>Lazy-loaded Asset #3 — Native Image Lazy Loading</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

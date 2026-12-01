@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Accessibility &amp; Semantic HTML Guide | TechSite</title>
+  <meta name="description" content="Learn how semantic HTML5 elements, proper heading hierarchy, ARIA landmarks, and meta tags improve SEO rankings and screen reader accessibility." />
+  <meta name="keywords" content="SEO, web accessibility, semantic HTML, WCAG, meta tags, heading structure" />
+  <meta name="author" content="Shriti Gupta" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://example.com/web-accessibility-guide" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Web Accessibility & Semantic HTML Guide" />
+  <meta property="og:description" content="Practical checklist for semantic landmarks, headings, alt text, and SEO metadata." />
+  <meta property="og:url" content="https://example.com/web-accessibility-guide" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Web Accessibility & Semantic HTML Guide",
+      "author": { "@type": "Person", "name": "Shriti Gupta" },
+      "datePublished": "2026-12-01"
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">TechSite</a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#checklist">Checklist</a></li>
+          <li><a href="#newsletter">Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container layout">
+    <article id="articles" aria-labelledby="article-heading">
+      <header>
+        <p class="meta">Published <time datetime="2026-12-01">December 1, 2026</time></p>
+        <h1 id="article-heading">Web Accessibility &amp; SEO Optimization Guide</h1>
+      </header>
+
+      <figure class="hero-figure">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='220' viewBox='0 0 640 220'%3E%3Crect width='640' height='220' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' fill='%23f8fafc' font-family='sans-serif' font-size='22' text-anchor='middle' dominant-baseline='middle'%3ESemantic HTML5 %2B WCAG Landmarks%3C/text%3E%3C/svg%3E"
+          alt="Diagram banner illustrating Semantic HTML5 and WCAG Landmarks"
+          width="640"
+          height="220"
+        />
+        <figcaption>Semantic HTML creates a clear document outline for both crawlers and screen readers.</figcaption>
+      </figure>
+
+      <section aria-labelledby="why-heading">
+        <h2 id="why-heading">Why Semantic Structure Matters</h2>
+        <p>
+          Replacing generic <code>&lt;div&gt;</code> containers with semantic tags such as
+          <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>,
+          <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> lets assistive technologies jump directly to sections.
+        </p>
+
+        <h3>Heading Hierarchy Best Practices</h3>
+        <p>
+          Use one <code>&lt;h1&gt;</code> per page, followed sequentially by <code>&lt;h2&gt;</code> and <code>&lt;h3&gt;</code> without skipping levels.
+        </p>
+      </section>
+
+      <section id="checklist" aria-labelledby="checklist-heading">
+        <h2 id="checklist-heading">SEO &amp; Accessibility Checklist</h2>
+        <ul>
+          <li>Declared <code>&lt;!DOCTYPE html&gt;</code> and <code>lang="en"</code> attribute.</li>
+          <li>Added descriptive <code>&lt;title&gt;</code>, meta description, canonical link, and Open Graph tags.</li>
+          <li>Descriptive <code>alt</code> text and explicit dimensions on images to avoid layout shift.</li>
+          <li>Keyboard-focusable <code>&lt;button&gt;</code> elements and explicit <code>&lt;label&gt;</code> form controls.</li>
+        </ul>
+      </section>
+    </article>
+
+    <aside id="newsletter" class="sidebar" aria-labelledby="newsletter-heading">
+      <h2 id="newsletter-heading">Join Newsletter</h2>
+      <p>Get weekly accessibility and frontend engineering tips.</p>
+      <form class="newsletter-form" action="#" method="post">
+        <label for="subscriber-email">Email Address</label>
+        <input id="subscriber-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        <button type="submit">Subscribe to Newsletter</button>
+      </form>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 TechSite. Accessible by design.</p>
+    </div>
+  </footer>
+</body>
+</html>
