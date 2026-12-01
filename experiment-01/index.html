@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 1 — GitHub & GitHub Pages Static Site</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Week 1 • Experiment 1</span>
+      <h1>GitHub Workflow &amp; GitHub Pages</h1>
+      <p class="subtitle">
+        A simple static site hosted via GitHub Pages, built using a Git branching and merging workflow.
+      </p>
+      <button id="theme-toggle" type="button" class="btn">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>1. Repository Setup</h2>
+      <p>Initialized a Git repository on <code>main</code>, configured <code>.gitignore</code>, and pushed to GitHub.</p>
+    </section>
+    <section class="card">
+      <h2>2. Branching &amp; Merging</h2>
+      <p>Developed this static site on <code>feature/experiment-01</code>, committed changes, and merged cleanly into <code>main</code>.</p>
+    </section>
+    <section class="card">
+      <h2>3. GitHub Pages Hosting</h2>
+      <p>Configured <code>.github/workflows/pages.yml</code> to publish the <code>experiment-01</code> directory automatically.</p>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p id="status-line">Ready for GitHub Pages deployment.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
